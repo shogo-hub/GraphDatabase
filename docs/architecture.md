@@ -650,7 +650,6 @@ pytest-django>=4.7
 - [ ] Graph visualization endpoints
 - [ ] Export/Import functionality (GraphML, JSON)
 - [ ] Query language for complex graph searches
-- [ ] Migrate to hybrid architecture (ASP.NET Gateway + Python ML Engine) for scale
 
 ---
 
@@ -660,7 +659,7 @@ When scaling beyond MVP, consider splitting into microservices:
 
 ```
 ┌─────────────────────┐      ┌─────────────────────┐
-│   ASP.NET Core      │      │   Django/FastAPI    │
+│   API Gateway       │      │   Django/FastAPI    │
 │   (API Gateway)     │ ───▶ │   (ML Engine)       │
 │   - Auth            │      │   - Algorithms      │
 │   - Rate Limiting   │      │   - Search          │

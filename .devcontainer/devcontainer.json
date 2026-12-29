@@ -14,7 +14,6 @@
                 "GitHub.copilot-chat",
                 "ms-vscode.cpptools",
                 "ms-vscode.cmake-tools",
-                "ms-dotnettools.csharp",
                 "streetsidesoftware.code-spell-checker"
             ]
         }
