@@ -2,3 +2,7 @@
 /**/obj/
 /.idea/
 /test-results/
+
+**/build/
+**/node_modules/
+**/dist/

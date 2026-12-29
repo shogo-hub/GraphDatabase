@@ -1,22 +1,42 @@
 {
-    "name": "GraphDatabase",
-    "build": {
-        "dockerfile": "Dockerfile",
-        "context": "."
-    },
-    "remoteUser": "vscode",
-    //Mount object
-    "workspaceFolder": "/workspaces/GraphDatabase",
-    // Add extensions for language on this project
-    "customizations": {
-        "vscode": {
-                "extensions": [
-                "GitHub.copilot-chat",
-                "ms-vscode.cpptools",
-                "ms-vscode.cmake-tools",
-                "streetsidesoftware.code-spell-checker"
-            ]
-        }
-    },
-    //"postCreateCommand": "python3 -m pip install --user -U pip && python3 -m pip install --user -U numpy pytest || true"
+  "name": "GraphSearch · ${localWorkspaceFolderBasename}",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  // Open the repository root in VS Code so both the backend and viewer share the mount.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "vscode",
+  // Reach the optional Chroma server through the Docker host.
+  "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  "containerEnv": {
+    "CHROMA_URL": "http://host.docker.internal:8000"
+  },
+  // Node.js and npm support the TypeScript viewer and its build tools.
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
+  // Forward the backend API and viewer dev server to the host browser.
+  "forwardPorts": [8080, 5173],
+  "portsAttributes": {
+    "8080": { "label": "C++ API" },
+    "5173": { "label": "Viewer" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot-chat",
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "dbaeumer.vscode-eslint",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        // Wait for a CMake project before configuring the backend manually.
+        "cmake.configureOnOpen": false
+      }
+    }
+  }
 }

@@ -1,33 +1,12 @@
-FROM ubuntu:22.04
+# Ubuntu 24.04 (Noble) provides the vscode user used by devcontainer.json.
+FROM mcr.microsoft.com/devcontainers/base:noble
 
-ARG DEBIAN_FRONTEND=noninteractive
-
-# Base tooling + C++ deps commonly needed for Faiss
+# CMake and Ninja build the C++ backend. GDB and Clang tools support debugging and linting.
+# Eigen handles vector math, Assimp imports meshes, and Google Test runs unit tests.
+# libcurl and nlohmann/json let the backend exchange JSON with Chroma over HTTP.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates \
-    curl \
-    git \
-    sudo \
-    wget \
-    build-essential \
-    cmake \
-    ninja-build \
-    pkg-config \
-    cppcheck \
-    valgrind \
-    gdb \
-    libopenblas-dev \
-    liblapack-dev \
-    libomp-dev \
+    build-essential cmake ninja-build pkg-config curl \
+    gdb clang-format clang-tidy \
+    libeigen3-dev libassimp-dev libgtest-dev \
+    libcurl4-openssl-dev nlohmann-json3-dev \
     && rm -rf /var/lib/apt/lists/*
-
-# Create a non-root user for VS Code
-ARG USERNAME=vscode
-ARG USER_UID=1000
-ARG USER_GID=1000
-RUN groupadd --gid ${USER_GID} ${USERNAME} \
-    && useradd -s /bin/bash --uid ${USER_UID} --gid ${USER_GID} -m ${USERNAME} \
-    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
-
-USER ${USERNAME}
-WORKDIR /workspaces/GraphDatabase
