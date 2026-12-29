@@ -18,13 +18,6 @@ This document describes how the system manages graph data and vector search inde
 - Similarity: A function for scoring two items (e.g., cosine, GED-based similarity).
 - Index: ANN structure (e.g., HNSW, IVF) that accelerates nearest-neighbor search over embeddings.
 
-## Architecture Integration
-- Controllers: Handle HTTP, map DTOs, delegate to application layer via Mediator. See [Backend/Controllers](Backend/Controllers).
-- Application layer: Implements commands/queries and orchestrates pipelines via interfaces. Mediator entry at [Backend/Common/Mediator/Mediator.cs](Backend/Common/Mediator/Mediator.cs).
-- Errors: Consistent problem details and exception mapping at [Backend/Common/Errors](Backend/Common/Errors).
-- AuthN/Z: Token-based authentication and policies at [Backend/Common/Authentication](Backend/Common/Authentication).
-- Configuration: Algorithm and pipeline options come from [Backend/appsettings.json](Backend/appsettings.json) or environment overrides.
-
 ## Algorithm Choices
 
 ### Similarity Scoring (graph-level)
@@ -68,7 +61,7 @@ Define narrow interfaces and register concrete strategies with DI. Read active s
 - Factories
     - `ISimilarityFactory` → returns a scorer based on `Algorithms:Similarity:Type`.
     - `IIndexFactory` → returns an ANN implementation based on `Algorithms:Index:Type`.
-- Configuration example (appsettings)
+- Configuration example
 ```json
 {
     "Algorithms": {
@@ -118,15 +111,7 @@ Define narrow interfaces and register concrete strategies with DI. Read active s
 - Deactivate read alias; delete or archive index version and metadata.
 - If needed, cascade delete embeddings and raw artifacts.
 
-## Controllers and Application Layer
-- Controllers receive DTOs, validate (model binding + FluentValidation if added), and dispatch to Mediator requests.
-- Use command–query segregation:
-    - Commands: Ingest graph, add node/edge, delete.
-    - Queries: ANN search, graph similarity, metadata.
-- See Mediator infrastructure at [Backend/Common/Mediator](Backend/Common/Mediator).
-
 ## Error Handling
-- Use `ProblemDetails` via the helpers in [Backend/Common/Errors](Backend/Common/Errors) to ensure consistent HTTP errors.
 - Common cases:
     - 400: schema validation failed, unknown algorithm type, incompatible parameters.
     - 404: graph/version not found.
@@ -134,7 +119,6 @@ Define narrow interfaces and register concrete strategies with DI. Read active s
     - 503: index warming/build in progress; include `Retry-After`.
 
 ## Security
-- Token auth pipeline in [Backend/Common/Authentication](Backend/Common/Authentication).
 - Recommend:
     - Scope-based authorization for mutating endpoints.
     - Optional result filtering by tenant/project.

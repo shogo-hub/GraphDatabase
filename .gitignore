@@ -1,9 +1,4 @@
 /**/bin/
 /**/obj/
 /.idea/
-/.vs/
-*.DotSettings.user
-*.csproj.user
-# ignore test run results
-test-results/
-*.trx
+/test-results/
