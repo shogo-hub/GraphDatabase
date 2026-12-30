@@ -35,19 +35,36 @@ For Bazel C++ tests, add `@googletest//:gtest_main` to the `deps` of each `cc_te
 
 Rebuild the development container to install Bazelisk. It downloads the Bazel version pinned in `.bazelversion` on first use. GitHub Actions uses the same installer and version.
 
-Add `tags = ["unit"]` to each unit test target in `BUILD.bazel`. Run the same selection locally from the repository root.
+Tag each C++ `cc_test` in `BUILD.bazel` with `unit` or `integration`. Run the two groups locally from the repository root.
 
 ```sh
-bazel test //... --test_tag_filters=unit --test_output=errors
+bazel test //Backend/... --cxxopt=-std=c++20 --test_tag_filters=unit --test_output=errors
+bazel test //Backend/... --cxxopt=-std=c++20 --test_tag_filters=integration --test_output=errors
 ```
 
-On pushes and pull requests, CI restores Bazel's disk cache so Bazel can reuse successful results when test inputs match. Until the first unit test is added, CI reports that there are no matching tests.
+On pushes and pull requests, C++ CI restores the Bazel disk cache from GitHub Actions for the same Bazel version and module dependencies. Bazel reuses successful results for individual tests when their inputs match. CI skips the build and test steps until the repository contains C++ targets.
 
 ## Viewer
 
 The development container runs `npm ci --prefix viewer` when it is created. This installs the versions of React, TypeScript, Three.js, and the build tools recorded in `viewer/package-lock.json`. In an existing container, run that command once from the repository root.
 
 Run `npm run dev --prefix viewer` and open [the viewer](http://localhost:5173). Run `npm run build --prefix viewer` to check TypeScript and build the production bundle in `viewer/dist`.
+
+On pushes and pull requests, TypeScript CI uses Node.js 24. To run the same checks locally, run these commands from the repository root.
+
+```sh
+cd viewer
+npm ci
+npm run typecheck
+npm run lint
+npm run build:bundle
+npm run test:unit:bazel
+npm run test:integration
+```
+
+Vitest runs files named `*.integration.test.ts` or `*.integration.test.tsx` as integration tests. Other Vitest tests run in the unit test step.
+
+Run `npm run test:unit` to run Vitest directly. The Bazel command generates `viewer/BUILD.bazel` with one test target per unit test file under `viewer/src`. CI restores Bazel's disk cache so successful tests can be reused when their inputs match. Each target includes its TypeScript imports, shared configuration and npm dependencies. Add shared fixtures under `src/` to `runtimeInputs` in `bazel-unit.mjs` when tests read them at runtime. Integration tests run on every CI run.
 
 ## Chroma
 

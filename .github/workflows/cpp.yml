@@ -9,18 +9,24 @@ jobs:
   backend:
     runs-on: ubuntu-24.04
     env:
-      BAZEL_FLAGS: --cxxopt=-std=c++20 --disk_cache=/home/runner/.cache/bazel-disk
+      BAZEL_FLAGS: --cxxopt=-std=c++20 --disk_cache=/home/runner/.cache/bazel-cpp
     steps:
       - uses: actions/checkout@v5
+      - name: Find Bazel packages
+        id: packages
+        run: |
+          if [[ -n "$(git ls-files ':(glob)**/BUILD' ':(glob)**/BUILD.bazel')" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No Bazel packages found."
+          fi
       - name: Install Bazelisk
+        if: steps.packages.outputs.found == 'true'
         run: sudo sh .devcontainer/install-bazelisk.sh
       - name: Find C++ targets
+        if: steps.packages.outputs.found == 'true'
         id: targets
         run: |
-          if [[ -z "$(git ls-files ':(glob)**/BUILD' ':(glob)**/BUILD.bazel')" ]]; then
-            echo "::notice::No Bazel packages found."
-            exit 0
-          fi
           bazel query 'kind("cc_.* rule", //...)' > "$RUNNER_TEMP/cpp-targets"
           if [[ -s "$RUNNER_TEMP/cpp-targets" ]]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
@@ -30,10 +36,10 @@ jobs:
       - uses: actions/cache@v5
         if: steps.targets.outputs.found == 'true'
         with:
-          path: ~/.cache/bazel-disk
-          key: bazel-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion') }}-${{ github.sha }}
+          path: ~/.cache/bazel-cpp
+          key: cpp-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel', 'MODULE.bazel.lock') }}-${{ github.sha }}
           restore-keys: |
-            bazel-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion') }}-
+            cpp-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel', 'MODULE.bazel.lock') }}-
 
       # Type test: compile C++20 objects with Bazel's dependency paths before linking.
       - name: Type test
