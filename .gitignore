@@ -2,6 +2,7 @@
 /**/obj/
 /.idea/
 /test-results/
+/bazel-*
 
 **/build/
 **/node_modules/

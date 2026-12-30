@@ -21,3 +21,7 @@ RUN curl -fsSL https://codeload.github.com/oatpp/oatpp/tar.gz/refs/tags/1.3.1 -o
     && cmake --build /tmp/oatpp/build --parallel 4 \
     && cmake --install /tmp/oatpp/build \
     && rm -rf /tmp/oatpp /tmp/oatpp.tar.gz
+
+# Bazelisk reads the workspace's .bazelversion when running bazel.
+COPY install-bazelisk.sh /tmp/install-bazelisk.sh
+RUN sh /tmp/install-bazelisk.sh && rm /tmp/install-bazelisk.sh
