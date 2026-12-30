@@ -1,0 +1,39 @@
+{
+  "name": "graphsearch-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "build": "npm run typecheck && npm run build:bundle",
+    "build:bundle": "vite build",
+    "test:unit": "vitest run --exclude '**/*.integration.test.*' --passWithNoTests",
+    "test:unit:bazel": "node bazel-unit.mjs",
+    "test:integration": "vitest run .integration.test. --passWithNoTests",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^27.4.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^7.3.0",
+    "vitest": "^4.1.12"
+  }
+}

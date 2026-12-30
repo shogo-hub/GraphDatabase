@@ -1,0 +1,49 @@
+name: TypeScript CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: viewer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+      - run: npm ci
+
+      # Type test: check the viewer and its tests with TypeScript.
+      - name: Type test
+        run: npm run typecheck
+
+      # Linter: enforce the ESLint rules for TypeScript and React.
+      - name: Linter
+        run: npm run lint
+
+      # Build: produce the production bundle with Vite.
+      - name: Build
+        run: npm run build:bundle
+
+      - name: Install Bazelisk
+        run: sudo sh ../.devcontainer/install-bazelisk.sh
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/bazel-viewer
+          key: viewer-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'viewer/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            viewer-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'viewer/package-lock.json') }}-
+
+      - name: Unit test
+        run: npm run test:unit:bazel -- --disk_cache="$HOME/.cache/bazel-viewer"
+
+      # Integration test: exercise the viewer in jsdom.
+      - name: Integration test
+        run: npm run test:integration

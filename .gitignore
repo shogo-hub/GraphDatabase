@@ -2,3 +2,9 @@
 /**/obj/
 /.idea/
 /test-results/
+/bazel-*
+
+**/build/
+**/node_modules/
+**/dist/
+/viewer/BUILD.bazel
