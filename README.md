@@ -19,6 +19,13 @@ pkg-config --modversion eigen3 assimp libcurl gtest
 
 Use CMake and Ninja to build C++20 code. VS Code forwards port 8080 for the API and port 5173 for the viewer.
 
+The container image installs Oat++ 1.3.1 for the C++ HTTP API. Rebuild the container to install it. In the backend's CMake project, link Oat++ to the API executable (here named `graphsearch_api`).
+
+```cmake
+find_package(oatpp CONFIG REQUIRED)
+target_link_libraries(graphsearch_api PRIVATE oatpp::oatpp)
+```
+
 ## Viewer
 
 The development container runs `npm ci --prefix viewer` when it is created. This installs the versions of React, TypeScript, Three.js, and the build tools recorded in `viewer/package-lock.json`. In an existing container, run that command once from the repository root.
