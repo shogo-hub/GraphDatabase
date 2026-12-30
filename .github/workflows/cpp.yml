@@ -1,0 +1,79 @@
+name: C++ CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    env:
+      BAZEL_FLAGS: --cxxopt=-std=c++20 --disk_cache=/home/runner/.cache/bazel-disk
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Bazelisk
+        run: sudo sh .devcontainer/install-bazelisk.sh
+      - name: Find C++ targets
+        id: targets
+        run: |
+          if [[ -z "$(git ls-files ':(glob)**/BUILD' ':(glob)**/BUILD.bazel')" ]]; then
+            echo "::notice::No Bazel packages found."
+            exit 0
+          fi
+          bazel query 'kind("cc_.* rule", //...)' > "$RUNNER_TEMP/cpp-targets"
+          if [[ -s "$RUNNER_TEMP/cpp-targets" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No C++ targets found."
+          fi
+      - uses: actions/cache@v5
+        if: steps.targets.outputs.found == 'true'
+        with:
+          path: ~/.cache/bazel-disk
+          key: bazel-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion') }}-${{ github.sha }}
+          restore-keys: |
+            bazel-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion') }}-
+
+      # Type test: compile C++20 objects with Bazel's dependency paths before linking.
+      - name: Type test
+        if: steps.targets.outputs.found == 'true'
+        run: bazel build $BAZEL_FLAGS --output_groups=compilation_outputs --target_pattern_file="$RUNNER_TEMP/cpp-targets"
+
+      # Linter: check formatting and flag compiler warnings in project sources.
+      - name: Linter
+        run: |
+          git ls-files -z '*.cc' '*.cpp' '*.cxx' '*.h' '*.hh' '*.hpp' '*.hxx' |
+            xargs -0 -r clang-format --dry-run --Werror
+          if [[ -s "$RUNNER_TEMP/cpp-targets" ]]; then
+            bazel build $BAZEL_FLAGS --output_groups=compilation_outputs \
+              --per_file_copt='.*,-^external/.*@-Wall,-Wextra,-Werror' \
+              --target_pattern_file="$RUNNER_TEMP/cpp-targets"
+          fi
+
+      # Build: link the C++ libraries, executables and test binaries.
+      - name: Build
+        if: steps.targets.outputs.found == 'true'
+        run: bazel build $BAZEL_FLAGS --target_pattern_file="$RUNNER_TEMP/cpp-targets"
+
+      # Unit test: run only cc_test targets tagged unit.
+      - name: Unit test
+        if: steps.targets.outputs.found == 'true'
+        run: |
+          bazel query 'attr(tags, "(\[|, )unit(,|\])", kind("cc_test rule", //...))' > "$RUNNER_TEMP/unit-tests"
+          if [[ -s "$RUNNER_TEMP/unit-tests" ]]; then
+            bazel test $BAZEL_FLAGS --test_output=errors --target_pattern_file="$RUNNER_TEMP/unit-tests"
+          else
+            echo "::notice::No C++ unit tests found."
+          fi
+
+      # Integration test: run only cc_test targets tagged integration.
+      - name: Integration test
+        if: steps.targets.outputs.found == 'true'
+        run: |
+          bazel query 'attr(tags, "(\[|, )integration(,|\])", kind("cc_test rule", //...))' > "$RUNNER_TEMP/integration-tests"
+          if [[ -s "$RUNNER_TEMP/integration-tests" ]]; then
+            bazel test $BAZEL_FLAGS --test_output=errors --target_pattern_file="$RUNNER_TEMP/integration-tests"
+          else
+            echo "::notice::No C++ integration tests found."
+          fi

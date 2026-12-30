@@ -10,6 +10,9 @@ Run these commands in the container terminal to check the installed tools and li
 
 ```sh
 g++ --version
+clang++ --version
+clang-tidy --version
+clang-format --version
 cmake --version
 ninja --version
 node --version
@@ -25,6 +28,20 @@ The container image installs Oat++ 1.3.1 for the C++ HTTP API. Rebuild the conta
 find_package(oatpp CONFIG REQUIRED)
 target_link_libraries(graphsearch_api PRIVATE oatpp::oatpp)
 ```
+
+For Bazel C++ tests, add `@googletest//:gtest_main` to the `deps` of each `cc_test` that uses the default Google Test entry point. Bazel resolves Google Test through `MODULE.bazel`.
+
+## Unit tests
+
+Rebuild the development container to install Bazelisk. It downloads the Bazel version pinned in `.bazelversion` on first use. GitHub Actions uses the same installer and version.
+
+Add `tags = ["unit"]` to each unit test target in `BUILD.bazel`. Run the same selection locally from the repository root.
+
+```sh
+bazel test //... --test_tag_filters=unit --test_output=errors
+```
+
+On pushes and pull requests, CI restores Bazel's disk cache so Bazel can reuse successful results when test inputs match. Until the first unit test is added, CI reports that there are no matching tests.
 
 ## Viewer
 

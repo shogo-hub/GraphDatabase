@@ -6,7 +6,7 @@ FROM mcr.microsoft.com/devcontainers/base:noble
 # libcurl and nlohmann/json let the backend exchange JSON with Chroma over HTTP.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential cmake ninja-build pkg-config curl ca-certificates \
-    gdb clang-format clang-tidy python3-venv util-linux \
+    gdb clang clang-format clang-tidy python3-venv util-linux \
     libeigen3-dev libassimp-dev libgtest-dev \
     libcurl4-openssl-dev nlohmann-json3-dev \
     && rm -rf /var/lib/apt/lists/*
