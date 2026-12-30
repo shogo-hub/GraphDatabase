@@ -4,7 +4,7 @@ GraphSearch is a C++ project for 3D shape search and a browser-based viewer for 
 
 ## Development container
 
-Start Docker on your host and install the Dev Containers extension in VS Code. Open the repository root in VS Code and select **Dev Containers: Reopen in Container** from the Command Palette. VS Code builds the image from `.devcontainer/Dockerfile` and mounts the repository. To update an existing container, select **Dev Containers: Rebuild Container**.
+Start Docker on your host and install the Dev Containers extension in VS Code. Open the repository root in VS Code and select **Dev Containers: Reopen in Container** from the Command Palette. VS Code builds the image from `.devcontainer/Dockerfile` and starts Chroma inside the development container. To update an existing container, select **Dev Containers: Rebuild Container**.
 
 Run these commands in the container terminal to check the installed tools and libraries.
 
@@ -32,23 +32,15 @@ The development container runs `npm ci --prefix viewer` when it is created. This
 
 Run `npm run dev --prefix viewer` and open [the viewer](http://localhost:5173). Run `npm run build --prefix viewer` to check TypeScript and build the production bundle in `viewer/dist`.
 
-## Try Chroma
+## Chroma
 
-Run the following command in a terminal on the **host**. On Docker Desktop, this makes Chroma available only through the host’s loopback address.
-
-```sh
-docker run -d --name graphdatabase-chroma -p 127.0.0.1:8000:8000 -v graphdatabase_chroma-data:/data chromadb/chroma
-```
-
-On Linux with Docker Engine, replace `127.0.0.1` with the Docker bridge gateway address so the development container can reach Chroma. Run `docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'` to find the address.
-
-Check the connection from **inside the development container**.
+The development container sets `CHROMA_URL` to `http://127.0.0.1:8000`. Check the connection from the container terminal before running integration tests.
 
 ```sh
 curl -fsS "$CHROMA_URL/api/v2/heartbeat"
 ```
 
-On the host, run `docker stop graphdatabase-chroma` to stop Chroma and `docker start graphdatabase-chroma` to restart it. Docker stores the data in the named volume `graphdatabase_chroma-data`.
+The named volume `graphdatabase_devcontainer_chroma-data` keeps Chroma data in `/data` across rebuilds. If your previous Compose project used a different volume name, check `docker volume ls` and update the mount source in `.devcontainer/devcontainer.json` before rebuilding. Stop the old Chroma service before reusing its volume.
 
 ## Design notes
 

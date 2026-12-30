@@ -1,17 +1,15 @@
 {
   "name": "GraphSearch · ${localWorkspaceFolderBasename}",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  // Open the repository root in VS Code so both the backend and viewer share the mount.
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "remoteUser": "vscode",
-  // Reach the optional Chroma server through the Docker host.
-  "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  "build": { "dockerfile": "Dockerfile" },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/GraphDatabase,type=bind",
+  "mounts": [
+    "source=graphdatabase_devcontainer_chroma-data,target=/data,type=volume"
+  ],
   "containerEnv": {
-    "CHROMA_URL": "http://host.docker.internal:8000"
+    "CHROMA_URL": "http://127.0.0.1:8000"
   },
+  "workspaceFolder": "/workspaces/GraphDatabase",
+  "remoteUser": "vscode",
   // Node.js and npm support the TypeScript viewer and its build tools.
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
@@ -20,6 +18,7 @@
   },
   // Install the viewer's locked dependencies in the mounted workspace.
   "postCreateCommand": "npm ci --prefix viewer",
+  "postStartCommand": "bash .devcontainer/start-chroma.sh",
   // Forward the backend API and viewer dev server to the host browser.
   "forwardPorts": [8080, 5173],
   "portsAttributes": {

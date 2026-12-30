@@ -6,10 +6,14 @@ FROM mcr.microsoft.com/devcontainers/base:noble
 # libcurl and nlohmann/json let the backend exchange JSON with Chroma over HTTP.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential cmake ninja-build pkg-config curl ca-certificates \
-    gdb clang-format clang-tidy \
+    gdb clang-format clang-tidy python3-venv util-linux \
     libeigen3-dev libassimp-dev libgtest-dev \
     libcurl4-openssl-dev nlohmann-json3-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Keep the development Chroma server in its own Python environment.
+RUN python3 -m venv /opt/chroma \
+    && /opt/chroma/bin/pip install --no-cache-dir chromadb==1.5.3
 
 # Install Oat++ 1.3.1 for the C++ HTTP API.
 RUN curl -fsSL https://codeload.github.com/oatpp/oatpp/tar.gz/refs/tags/1.3.1 -o /tmp/oatpp.tar.gz \
