@@ -17,7 +17,13 @@ npm --version
 pkg-config --modversion eigen3 assimp libcurl gtest
 ```
 
-Use CMake and Ninja to build C++20 code. VS Code forwards port 8080 for the API and port 5173 for the viewer. When you create the viewer, add React, TypeScript, and Three.js as project dependencies.
+Use CMake and Ninja to build C++20 code. VS Code forwards port 8080 for the API and port 5173 for the viewer.
+
+## Viewer
+
+The development container runs `npm ci --prefix viewer` when it is created. This installs the versions of React, TypeScript, Three.js, and the build tools recorded in `viewer/package-lock.json`. In an existing container, run that command once from the repository root.
+
+Run `npm run dev --prefix viewer` and open [the viewer](http://localhost:5173). Run `npm run build --prefix viewer` to check TypeScript and build the production bundle in `viewer/dist`.
 
 ## Try Chroma
 

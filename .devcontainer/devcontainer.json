@@ -18,6 +18,8 @@
       "version": "24"
     }
   },
+  // Install the viewer's locked dependencies in the mounted workspace.
+  "postCreateCommand": "npm ci --prefix viewer",
   // Forward the backend API and viewer dev server to the host browser.
   "forwardPorts": [8080, 5173],
   "portsAttributes": {
