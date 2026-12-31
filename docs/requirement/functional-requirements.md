@@ -22,11 +22,12 @@ The following requirements are proposed for the MVP. The [open questions](open-q
 | R1 | Select an STL file on the Register tab. | The user can preview the shape and enter a part name. The proposed MVP form has one text field for the part name. |
 | R2 | Click Register. | A part name is required. If the name is blank, the viewer prompts the user to enter it and creates no record. Successful registration adds the part to the searchable collection. Previewing alone leaves the count unchanged. |
 
-### Part deletion
+### Registered parts and deletion
 
 | ID | User action | Acceptance criteria |
 | --- | --- | --- |
-| R10 | Select a registered part and click Delete. | The viewer removes the selected part from the registered collection. It no longer appears in subsequent searches, including after a restart. Other parts remain available. |
+| R12 | Open the Register tab and select a part from the list. | The tab lists registered parts without requiring a search. Selecting a part opens a panel on the right with its name, original STL filename and 3D preview. |
+| R10 | Click “Delete registration” at the bottom of the details panel. | The confirmation dialog shows the part name and original filename and warns that the part will disappear from search results. Cancel leaves the collection unchanged. Confirm removes only the selected part from the list and subsequent searches, including after a restart. |
 
 ### Registration status and recovery
 
@@ -56,7 +57,9 @@ The following requirements are proposed for the MVP. The [open questions](open-q
 3. On the Search tab, select a different STL file with the same shape and run a search.
 4. Verify that part A appears exactly once and that both models can be viewed side by side.
 5. Verify that the registered part count is still one.
-6. Select Part A and click Delete. Verify that the count returns to zero and that a search after restarting the application returns no parts.
+6. On the Register tab, select Part A and verify its name, original filename and 3D preview in the right panel.
+7. Click “Delete registration” and verify the confirmation details. Cancel and verify that Part A remains listed.
+8. Repeat the action and confirm. Verify that the count returns to zero and that a search after restarting the application returns no parts.
 
 ## After MVP
 

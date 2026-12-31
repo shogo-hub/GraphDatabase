@@ -21,8 +21,8 @@ Which candidate should rank higher? Should dimensions affect ranking or serve as
 | --- | --- | --- |
 | Shape scoring (R3) | Apply the same rules to every part. | Choose STL features, normalization, weights and tie handling. |
 | Users and demand | Focus on mechanical designers who reuse existing parts. | Check how many CAD models users can export as STL and how often they search for similar parts. |
-| Registration (R1, R2) | Provide a dedicated Register tab with a required part name and a Register button. | Confirm the tab layout and the use of a single name field. |
-| Duplicate part names (R1, R3, R10) | Open | Decide whether two parts may share a name and how users can distinguish them when comparing or deleting a part. |
+| Registration (R1, R2) | Provide a dedicated Register tab with a required part name and a Register button. | Confirm the use of a single name field. |
+| Duplicate part names (R1, R3, R10, R12) | Show the original filename in the details panel and deletion confirmation. | Decide whether to allow duplicate names and how to distinguish parts if both names and filenames match. |
 | Backend shutdown (NFR5) | Allow accepted registrations to finish during normal shutdown. | Set the maximum wait before stopping the backend. |
 
 ## After MVP

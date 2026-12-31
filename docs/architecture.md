@@ -8,7 +8,7 @@ The [functional requirements](requirement/functional-requirements.md) and [non-f
 
 ## Registration and search
 
-The viewer previews an STL file locally. On registration, it sends the file, part name and operation ID to the API. The API assigns a stable part ID and stores the STL locally. The database holds the part ID, name, file path, extracted shape features, feature version and registration state.
+The viewer previews an STL file locally. On registration, it sends the file, original filename, part name and operation ID to the API. The API assigns a stable part ID and stores the STL locally. The database holds the part ID, name, original filename, storage path, extracted shape features, feature version and registration state.
 
 The API marks a part as ready only after both writes succeed. For each query, the backend extracts features using the same version, scores every ready record and returns up to 10 parts, closest first. The viewer requests the selected STL for comparison. Query files stay outside the registered collection.
 
@@ -17,6 +17,8 @@ The API marks a part as ready only after both writes succeed. For each query, th
 The search service receives two dependencies. `CandidateRetriever` reads all ready part IDs and features from the database in the MVP. `SimilarityScorer` applies the configured rules to each candidate. The service can switch retrieval strategies independently of scoring.
 
 ## Deletion and recovery
+
+The Register tab loads ready parts from the API. Selecting a row loads the STL by part ID for the details panel. The viewer sends a deletion request for that ID only after the user confirms the name and original filename. On success, the viewer removes the row and clears the preview.
 
 The API marks a part as deleted before removing its stored features and STL. If cleanup is interrupted, the API resumes it on restart. The same readiness check keeps deleted and incomplete parts out of search results.
 

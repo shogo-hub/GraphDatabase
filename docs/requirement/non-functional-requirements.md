@@ -10,7 +10,7 @@ With the application installed and the machine disconnected from the network, th
 
 ### NFR4 — Registration integrity and recovery
 
-Only fully saved parts appear in search results. The system persists each part's ID, name, STL location, shape features and registration state. After a restart, users can search using the saved features and compare the original models. Retrying the same operation ID creates at most one part, even if the original response was lost.
+Only fully saved parts appear in search results. The system persists each part's ID, name, original filename, STL location, shape features and registration state. After a restart, users can search using the saved features and compare the original models. Retrying the same operation ID creates at most one part, even if the original response was lost.
 
 ### NFR5 — Backend shutdown
 
