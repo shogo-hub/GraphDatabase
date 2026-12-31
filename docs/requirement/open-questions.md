@@ -19,13 +19,21 @@ Which candidate should rank higher? Should dimensions affect ranking or serve as
 
 | Topic | Current proposal | Decision to make |
 | --- | --- | --- |
+| Shape scoring (R3) | Apply the same rules to every part. | Choose STL features, normalization, weights and tie handling. |
 | Users and demand | Focus on mechanical designers who reuse existing parts. | Check how many CAD models users can export as STL and how often they search for similar parts. |
 | Registration (R1, R2) | Provide a dedicated Register tab with a required part name and a Register button. | Confirm the tab layout and the use of a single name field. |
 | Duplicate part names (R1, R3, R10) | Open | Decide whether two parts may share a name and how users can distinguish them when comparing or deleting a part. |
-| Search results (R3, R4) | Show up to 10 results ranked by similarity and let users compare a selected result with the query model side by side. | Set the result limit and decide when to exclude low-similarity matches. |
 | Backend shutdown (NFR5) | Allow accepted registrations to finish during normal shutdown. | Set the maximum wait before stopping the backend. |
 
 ## After MVP
+
+### Filtering low-similarity results (R3, R11)
+
+Decide whether to add a minimum similarity threshold after evaluating search accuracy.
+
+### Index adoption (R11, NFR6)
+
+Compare indexed search with full scoring on the same queries. Decide which collection sizes justify indexing, how many candidates to retrieve and how much overlap with the reference top 10 is acceptable.
 
 ### Additional formats (R5)
 

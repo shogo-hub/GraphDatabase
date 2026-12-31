@@ -6,6 +6,8 @@ Use the functional and non-functional requirements for current scope and accepta
 
 | Requirement | Decision | Still open |
 | --- | --- | --- |
+| R3, NFR4 | Store shape features in the local database and score all registered parts with C++ rules in the MVP. | [Shape scoring](open-questions.md#decisions-pending-confirmation) |
+| R11, NFR6 | Evaluate FAISS as a rebuildable search index after the MVP. | [Index adoption](open-questions.md#index-adoption-r11-nfr6) |
 | R10 | Include a Delete button for registered parts in the MVP. | [Duplicate part names](open-questions.md#decisions-pending-confirmation) |
 | NFR1 | Set measurable search accuracy targets after the MVP. | [Test dataset and acceptance threshold](open-questions.md#search-accuracy-nfr1) |
 | R8, NFR4, NFR5 | Run the viewer and backend independently. Allow accepted registrations to finish on normal shutdown and recover interrupted operations on restart. | [Shutdown wait limit](open-questions.md#decisions-pending-confirmation) |

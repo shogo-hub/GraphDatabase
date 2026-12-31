@@ -40,7 +40,7 @@ The following requirements are proposed for the MVP. The [open questions](open-q
 
 | ID | User action | Acceptance criteria |
 | --- | --- | --- |
-| R3 | Select an STL file on the Search tab and run a search. | The viewer shows the names of up to 10 registered parts ranked by overall shape similarity, with the closest match first. The search leaves the number of registered parts unchanged. |
+| R3 | Select an STL file on the Search tab and run a search. | The system extracts query features and scores every registered part using the same shape rules. The viewer shows up to 10 part names, closest first. The search leaves the registered count unchanged. |
 | R4 | Select a search result. | The browser displays the query model and the selected part side by side for comparison. |
 
 ### API endpoint configuration
@@ -61,6 +61,12 @@ The following requirements are proposed for the MVP. The [open questions](open-q
 ## After MVP
 
 One proposed extension is to split a file containing multiple parts into individual searchable parts automatically.
+
+### Indexed search
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R11 | Search with indexing enabled. | The system retrieves candidates from the index, applies the same shape rules as R3 and returns up to 10 parts, closest first. New registrations are eligible for search and deleted parts are excluded. |
 
 ### CAD conversion
 

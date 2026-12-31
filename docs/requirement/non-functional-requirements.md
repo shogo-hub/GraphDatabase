@@ -10,13 +10,17 @@ With the application installed and the machine disconnected from the network, th
 
 ### NFR4 — Registration integrity and recovery
 
-Only fully saved parts appear in search results. After a restart, users can search and compare previously registered parts. Retrying the same operation ID creates at most one part, even if the original response was lost.
+Only fully saved parts appear in search results. The system persists each part's ID, name, STL location, shape features and registration state. After a restart, users can search using the saved features and compare the original models. Retrying the same operation ID creates at most one part, even if the original response was lost.
 
 ### NFR5 — Backend shutdown
 
 On a normal stop request, the backend stops accepting new registrations and waits up to a configured limit for accepted registrations to finish. After a timeout or forced shutdown, the backend checks unfinished operations on restart. It excludes incomplete parts from search and reports interrupted registrations so users can retry.
 
 ## After MVP
+
+### NFR6 — Index recovery
+
+The system must rebuild the index from the database on request. The rebuilt index must contain exactly the IDs of registered parts. If the index is unavailable or stale, search must score all registered parts.
 
 ### NFR1 — Search accuracy
 
