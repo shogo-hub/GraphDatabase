@@ -1,0 +1,69 @@
+# GraphSearch Functional Requirements (Draft)
+
+[Functional requirements](functional-requirements.md) · [Non-functional requirements](non-functional-requirements.md) · [Open questions](open-questions.md) · [Decision log](decision-log.md)
+
+## Purpose
+
+Mechanical designers can use a 3D model to find previously registered parts, compare their shapes, and decide whether to reuse them.
+
+## MVP
+
+### Scope
+
+- Use CAD-derived STL files for both registration and search. Evaluate search using the overall shape of individual parts.
+- Treat each file as one searchable item. If a file contains several parts, compare their combined shape as a single item.
+
+The following requirements are proposed for the MVP. The [open questions](open-questions.md) include how to rank parts of different sizes.
+
+### Part registration
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R1 | Select an STL file on the Register tab. | The user can preview the shape and enter a part name. The proposed MVP form has one text field for the part name. |
+| R2 | Click Register. | A part name is required. If the name is blank, the viewer prompts the user to enter it and creates no record. Successful registration adds the part to the searchable collection. Previewing alone leaves the count unchanged. |
+
+### Part deletion
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R10 | Select a registered part and click Delete. | The viewer removes the selected part from the registered collection. It no longer appears in subsequent searches, including after a restart. Other parts remain available. |
+
+### Registration status and recovery
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R7 | Submit a part for registration. | The viewer shows progress and disables repeat submission. It confirms registration only after the STL, name and search data are saved. A confirmed failure displays the reason and a retry option. |
+| R8 | Close and reopen the viewer during registration. | Closing the viewer leaves the backend running. The viewer can recover the operation ID and display the latest status, including any failure and how to retry. If the outcome is unknown, the viewer reports that it could not confirm registration and checks the status before retrying. |
+| R9 | Select an unreadable or unsupported file. | The viewer explains the problem and allows a replacement file. The registered part count stays the same. |
+
+### Similarity search and comparison
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R3 | Select an STL file on the Search tab and run a search. | The viewer shows the names of up to 10 registered parts ranked by overall shape similarity, with the closest match first. The search leaves the number of registered parts unchanged. |
+| R4 | Select a search result. | The browser displays the query model and the selected part side by side for comparison. |
+
+### API endpoint configuration
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R6 | Set the API address before starting the viewer. | The operator can change the address without modifying the viewer's source code. On startup, the viewer uses the configured address for registration, search and deletion. |
+
+### Example acceptance test
+
+1. Start with an empty database. Preview an STL file and verify that the registered part count is zero.
+2. Try to register with a blank name and verify that the count stays at zero. Enter “Part A”, register it, and verify that the count is one.
+3. On the Search tab, select a different STL file with the same shape and run a search.
+4. Verify that part A appears exactly once and that both models can be viewed side by side.
+5. Verify that the registered part count is still one.
+6. Select Part A and click Delete. Verify that the count returns to zero and that a search after restarting the application returns no parts.
+
+## After MVP
+
+One proposed extension is to split a file containing multiple parts into individual searchable parts automatically.
+
+### CAD conversion
+
+| ID | User action | Acceptance criteria |
+| --- | --- | --- |
+| R5 | Search using converted data for a registered part. | The system links the original file and the converted mesh to the same part. The part appears only once in the results. |

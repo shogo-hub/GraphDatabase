@@ -1,0 +1,40 @@
+# GraphSearch Open Questions
+
+[Functional requirements](functional-requirements.md) · [Non-functional requirements](non-functional-requirements.md) · [Open questions](open-questions.md) · [Decision log](decision-log.md)
+
+When a decision is made, update the relevant requirement, record the decision in the log, and remove the resolved question here.
+
+## Deferred decision
+
+### Ranking parts of different sizes (R3)
+
+We will decide later how to rank parts that share a shape but differ in size. Use a 10 mm diameter bolt as the query and compare two candidates.
+
+- A 100 mm diameter bolt with the same shape.
+- A 10 mm diameter bolt with a slightly different head shape.
+
+Which candidate should rank higher? Should dimensions affect ranking or serve as a search filter?
+
+## Decisions pending confirmation
+
+| Topic | Current proposal | Decision to make |
+| --- | --- | --- |
+| Users and demand | Focus on mechanical designers who reuse existing parts. | Check how many CAD models users can export as STL and how often they search for similar parts. |
+| Registration (R1, R2) | Provide a dedicated Register tab with a required part name and a Register button. | Confirm the tab layout and the use of a single name field. |
+| Duplicate part names (R1, R3, R10) | Open | Decide whether two parts may share a name and how users can distinguish them when comparing or deleting a part. |
+| Search results (R3, R4) | Show up to 10 results ranked by similarity and let users compare a selected result with the query model side by side. | Set the result limit and decide when to exclude low-similarity matches. |
+| Backend shutdown (NFR5) | Allow accepted registrations to finish during normal shutdown. | Set the maximum wait before stopping the backend. |
+
+## After MVP
+
+### Additional formats (R5)
+
+Decide whether to convert STEP files to meshes in the app and whether to support PLY meshes and point clouds.
+
+### Search accuracy (NFR1)
+
+Select test queries and expected matches. Set the rank cutoff and the minimum percentage of queries that must return an expected match within that cutoff.
+
+### Search response time (NFR2)
+
+Measure elapsed time from starting a search to displaying results in the viewer. Specify the local hardware, dataset size, query file sizes, and acceptable response time.
