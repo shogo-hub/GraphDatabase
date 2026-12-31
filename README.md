@@ -79,4 +79,4 @@ The named volume `graphdatabase_devcontainer_chroma-data` keeps Chroma data in `
 ## Design notes
 
 - [Graph and vector search design](docs/design.md)
-- [Architecture proposal](docs/architecture.md)
+- [GraphSearch architecture and MVP scope](docs/architecture.md)

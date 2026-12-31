@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" width="920" height="660" role="img" aria-labelledby="title description">
+  <title id="title">GraphSearch local MVP architecture</title>
+  <desc id="description">The browser sends STL files and part requests to a local C++ API. The API stores STL files locally and scores all registered parts using features from the database. All components run on one machine.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#47617b"/>
+    </marker>
+    <style>
+      text {font-family: Arial, sans-serif; fill: #18344b; text-anchor: middle; font-size: 18px}
+      .heading {font-size: 23px; font-weight: bold}
+      .detail {font-size: 17px; fill: #36546b}
+      .link {stroke: #47617b; stroke-width: 2.5; marker-end: url(#arrow)}
+      .box {stroke-width: 1.7}
+    </style>
+  </defs>
+  <rect width="920" height="660" fill="#fff"/>
+  <rect x="16" y="16" width="888" height="628" rx="20" fill="#f5f8fc" stroke="#a6b9cc" stroke-dasharray="7 5"/>
+  <text x="42" y="54" style="text-anchor:start;font-weight:bold">Local machine</text>
+  <rect class="box" x="200" y="76" width="520" height="110" rx="12" fill="#e4f0ff" stroke="#5887c3"/>
+  <text class="heading" x="460" y="112">Browser viewer</text>
+  <text x="460" y="141">React · TypeScript · Three.js</text>
+  <text class="detail" x="460" y="166">Preview STL files and compare shapes side by side</text>
+  <path class="link" d="M315 186 V278"/>
+  <path class="link" d="M605 278 V186"/>
+  <text x="296" y="222" style="text-anchor:end">Register, search, delete</text>
+  <text class="detail" x="296" y="247" style="text-anchor:end">STL files and part IDs</text>
+  <text x="624" y="222" style="text-anchor:start">Results and status</text>
+  <text class="detail" x="624" y="247" style="text-anchor:start">Part details and STL files</text>
+  <rect class="box" x="160" y="278" width="600" height="126" rx="12" fill="#143e5a" stroke="#143e5a"/>
+  <text class="heading" x="460" y="313" style="fill:white">Local HTTP API</text>
+  <text x="460" y="341" style="fill:#d6ebff">C++ · Oat++ · localhost:8080</text>
+  <text x="460" y="371" style="fill:white">Validate STL files, extract shape features</text>
+  <text x="460" y="393" style="fill:white">and score every registered part using shape rules</text>
+  <path class="link" d="M246 404 V506" marker-start="url(#arrow)"/>
+  <path class="link" d="M674 404 V506" marker-start="url(#arrow)"/>
+  <text x="265" y="450" style="text-anchor:start">Read and write</text>
+  <text class="detail" x="265" y="475" style="text-anchor:start">STL and records</text>
+  <text x="655" y="450" style="text-anchor:end">Read and write</text>
+  <text class="detail" x="655" y="475" style="text-anchor:end">Features and IDs</text>
+  <rect class="box" x="46" y="506" width="400" height="110" rx="12" fill="#e2f5ef" stroke="#469682"/>
+  <text class="heading" x="246" y="542">Local file storage</text>
+  <text x="246" y="571">Original STL files</text>
+  <text class="detail" x="246" y="596">Used for side-by-side comparison</text>
+  <rect class="box" x="474" y="506" width="400" height="110" rx="12" fill="#e2f5ef" stroke="#469682"/>
+  <text class="heading" x="674" y="542">Local database</text>
+  <text x="674" y="571">Part IDs, names, paths and features</text>
+  <text class="detail" x="674" y="596">Registration state and operation records</text>
+</svg>
